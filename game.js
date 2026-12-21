@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const C=typeof module==='object'&&module.exports?require('./core.js'):root.LinkeeCore;
-const LETTERS=[['L','#ec4ba3'],['I','#b7e244'],['N','#ff754e'],['K','#48c9f2'],['E','#ffe35d'],['E','#a3df8a']];
+const LETTERS=[['J','#ec4ba3'],['U','#b7e244'],['K','#ff754e'],['K','#48c9f2'],['E','#ffe35d'],['E','#a3df8a']];
 const validLetter=x=>Number.isInteger(x)&&x>=0&&x<6;
 function nextLetter(cards){const counts=Array(6).fill(0);cards.forEach(c=>{if(validLetter(c.letter))counts[c.letter]++});return counts.indexOf(Math.min(...counts));}
 function cardsWithLetters(raw){const parsed=C.parseDeck(raw),out=parsed.map((c,i)=>({...c,letter:validLetter(raw[i].letter)?raw[i].letter:null}));for(const c of out)if(c.letter===null)c.letter=nextLetter(out);return out;}

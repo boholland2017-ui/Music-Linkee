@@ -15,7 +15,7 @@ function songURL(s){return spotifyURL(s.url)||'https://open.spotify.com/search/'
 function validateCard(c){
   if(!c||typeof c!=='object'||!Array.isArray(c.songs)||c.songs.length!==4)throw Error('Every card must contain exactly four songs.');
   const answer=clean(c.answer),category=clean(c.category,80)||'General knowledge';
-  if(!answer)throw Error('A Linkee answer is required.');
+  if(!answer)throw Error('A Jukkee answer is required.');
   const songs=c.songs.map((s,i)=>{
     if(!s||typeof s!=='object')throw Error('Song '+(i+1)+' is invalid.');
     const title=clean(s.title),artist=clean(s.artist),clue=clean(s.clue,500),url=spotifyURL(s.url);
@@ -28,7 +28,7 @@ function validateCard(c){
 function parseDeck(input){
   const raw=typeof input==='string'?JSON.parse(input):input;
   const list=Array.isArray(raw)?raw:raw?.cards;
-  if(!Array.isArray(list))throw Error('Choose a Music Linkee JSON deck or backup.');
+  if(!Array.isArray(list))throw Error('Choose a Jukkee or Music Linkee JSON deck or backup.');
   if(list.length>10000)throw Error('The file contains too many cards (maximum 10,000).');
   const ids=new Set();return list.map((c,i)=>{try{const v=validateCard(c);if(ids.has(v.id))throw Error('Duplicate card ID.');ids.add(v.id);return v;}catch(e){throw Error('Card '+(i+1)+': '+e.message);}});
 }

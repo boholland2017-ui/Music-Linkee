@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = 'music-linkee-shell-v22-stylefix-1';
-const VERSION = '22.1';
-const ASSETS = ['./index.html', './styles.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable.png', ...['deck.js','core.js','game.js','cloud-config.js','cloud.js','app.js'].map(f => './' + f + '?v=' + VERSION)];
+const CACHE = 'music-linkee-shell-v23';
+const VERSION = '23.0';
+const ASSETS = ['./index.html', './styles.css', './manifest.webmanifest?v=23.0', './icons/icon-192.png?v=23.0', './icons/icon-512.png?v=23.0', './icons/icon-maskable.png?v=23.0', ...['deck.js','core.js','game.js','cloud-config.js','cloud.js','app.js'].map(f => './' + f + '?v=' + VERSION)];
 const absolute = path => new URL(path, self.registration.scope).href;
 const shell = absolute('./index.html');
 const assets = new Set(ASSETS.map(absolute));

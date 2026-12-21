@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10282b">
   <meta name="description" content="Four songs. One connection. A music quiz for the whole family.">
+  <meta name="apple-mobile-web-app-title" content="Jukkee">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Music Linkee | The music connection quiz</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Jukkee | The musical linkee</title>
+  <link rel="manifest" href="manifest.webmanifest?v=23.0">
+  <link rel="icon" href="icons/icon-192.png?v=23.0">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=23.0">
   <!-- Embedded to keep the hosted and standalone layouts identical. -->
   <style>
 :root{--ink:#142c2e;--paper:#f7f5ee;--white:#fff;--muted:#526463;--line:#d8dfd8;--green:#d8ef83;--pink:#c91d79;--lime:#78a619;--orange:#d84b29;--blue:#137eae;--radius:20px;--shadow:0 10px 30px #10282b12;color-scheme:light;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
@@ -27,17 +28,20 @@
 
 .team-buttons .team-selected{background:#d5dadd!important;color:#10282b!important;border-color:#758589!important;box-shadow:inset 0 0 0 1px #758589;}
 
-  </style>
-  <script defer src="deck.js?v=22.1"></script>
-  <script defer src="core.js?v=22.1"></script>
-  <script defer src="game.js?v=22.1"></script>
-  <script defer src="cloud-config.js?v=22.1"></script>
-  <script defer src="cloud.js?v=22.1"></script>
-  <script defer src="app.js?v=22.1"></script>
+/* Jukkee wordmark and approved jukebox symbol */
+.brand-icon{padding:0;overflow:hidden;flex-shrink:0;background:#10282b;width:43px;height:43px}.brand-icon img{display:block;width:100%;height:100%;object-fit:cover}.brand-word{display:block;font-size:1.55rem;font-weight:950;letter-spacing:-.045em;white-space:nowrap}.brand-word span:nth-child(1){color:#c91d79}.brand-word span:nth-child(2){color:#648512}.brand-word span:nth-child(3){color:#d84b29}.brand-word span:nth-child(4){color:#137eae}.brand-word span:nth-child(5){color:#a48008}.brand-word span:nth-child(6){color:#39813c}.brand small{letter-spacing:.035em;font-size:.65rem;text-transform:none}.hero-mark .jukkee-symbol{width:64px;height:64px;border-radius:12px;display:block}
+
+</style>
+  <script defer src="deck.js?v=23.0"></script>
+  <script defer src="core.js?v=23.0"></script>
+  <script defer src="game.js?v=23.0"></script>
+  <script defer src="cloud-config.js?v=23.0"></script>
+  <script defer src="cloud.js?v=23.0"></script>
+  <script defer src="app.js?v=23.0"></script>
 </head>
 <body>
   <header class="topbar">
-    <button class="brand" data-action="nav" data-view="home" aria-label="Music Linkee home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>music<span class="brand-accent">linkee.</span><small>THE CONNECTION QUIZ</small></span></button>
+    <button class="brand" data-action="nav" data-view="home" aria-label="Jukkee home"><span class="brand-icon" aria-hidden="true"><img src="icons/icon-192.png?v=23.0" alt=""></span><span><span class="brand-word"><span>J</span><span>U</span><span>K</span><span>K</span><span>E</span><span>E</span></span><small>The musical linkee</small></span></button>
     <span id="connection" class="connection" role="status">Ready</span>
   </header>
   <main id="app" tabindex="-1"><p>Loading your deck…</p></main>
