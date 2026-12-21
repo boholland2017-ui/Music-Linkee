@@ -11,7 +11,19 @@ function spotifyURL(value){
   try{const u=new URL(value);if(u.protocol==='https:'&&u.hostname==='open.spotify.com'&&/^\/(?:intl-[a-z-]+\/)?track\/[a-zA-Z0-9]+\/?$/.test(u.pathname)&&!u.username&&!u.password)return u.href;}catch{}
   return '';
 }
-function songURL(s){return spotifyURL(s.url)||'https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist);}
+// Provider preference is local; cards retain their original optional Spotify track URL.
+const MUSIC_PROVIDERS=Object.freeze({spotify:'Spotify',apple:'Apple Music',amazon:'Amazon Music',youtube:'YouTube Music',deezer:'Deezer'});
+function musicProvider(value){return typeof value==='string'&&Object.prototype.hasOwnProperty.call(MUSIC_PROVIDERS,value)?value:'spotify';}
+function songURL(s,provider='spotify'){
+  const q=encodeURIComponent(s.title+' '+s.artist);
+  switch(musicProvider(provider)){
+    case 'apple':return 'https://music.apple.com/gb/search?term='+q;
+    case 'amazon':return 'https://music.amazon.co.uk/search/'+q;
+    case 'youtube':return 'https://music.youtube.com/search?q='+q;
+    case 'deezer':return 'https://www.deezer.com/search/'+q;
+    default:return spotifyURL(s.url)||'https://open.spotify.com/search/'+q;
+  }
+}
 function validateCard(c){
   if(!c||typeof c!=='object'||!Array.isArray(c.songs)||c.songs.length!==4)throw Error('Every card must contain exactly four songs.');
   const answer=clean(c.answer),category=clean(c.category,80)||'General knowledge';
@@ -38,6 +50,6 @@ function filterCards(cards,f={}){const q=clean(f.search,1000).toLowerCase();retu
 function playQueue(cards,f={}){const pool=filterCards(cards,{...f,status:'all'}).filter(c=>c.status==='approved'||(f.includePending&&c.status==='pending')).map(c=>c.id);return f.shuffle===false?pool:shuffled(pool);}
 function songKey(s){return (s.title+'|'+s.artist).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9|]/g,'');}
 function duplicateSongs(cards,songs,excludeId){const seen=new Map();for(const c of cards){if(c.id===excludeId)continue;for(const s of c.songs){const k=songKey(s);if(!seen.has(k))seen.set(k,[]);seen.get(k).push(c.number?'#'+c.number:c.answer);}}const duplicates=[];const within=new Set();for(const s of songs){const k=songKey(s);if(seen.has(k))duplicates.push(s.title+' — '+s.artist+' already appears in '+seen.get(k).join(', '));if(within.has(k))duplicates.push(s.title+' appears twice on this card.');within.add(k);}return duplicates;}
-const api={DIFFICULTIES,STATUSES,RATINGS,clean,copy,uid,spotifyURL,songURL,validateCard,parseDeck,mergeDeck,shuffled,filterCards,playQueue,songKey,duplicateSongs};
+const api={DIFFICULTIES,STATUSES,RATINGS,clean,copy,uid,spotifyURL,songURL,MUSIC_PROVIDERS,musicProvider,validateCard,parseDeck,mergeDeck,shuffled,filterCards,playQueue,songKey,duplicateSongs};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinkeeCore=api;
 })(typeof window!=='undefined'?window:globalThis);
