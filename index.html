@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10282b">
+  <meta name="description" content="Four songs. One connection. A music quiz for the whole family.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Music Linkee | The music connection quiz</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="deck.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" data-action="nav" data-view="home" aria-label="Music Linkee home"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>music<span class="brand-accent">linkee.</span><small>THE CONNECTION QUIZ</small></span></button>
+    <span id="connection" class="connection" role="status">Ready</span>
+  </header>
+  <main id="app" tabindex="-1"><p>Loading your deck…</p></main>
+  <nav class="nav" aria-label="Main navigation">
+    <button data-action="nav" data-view="home"><span aria-hidden="true">⌂</span>Home</button>
+    <button data-action="nav" data-view="play"><span aria-hidden="true">▶</span>Play</button>
+    <button data-action="nav" data-view="bank"><span aria-hidden="true">✎</span>Edit</button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This app requires JavaScript to manage your quiz deck.</noscript>
+</body>
+</html>
