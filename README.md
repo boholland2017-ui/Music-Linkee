@@ -1,70 +1,44 @@
-# Music Linkee v2.0
+# Music Linkee v2.2
 
-A standalone, unofficial family music quiz PWA. Four songs, one connection. The quizmaster plays songs using Spotify and uses the cards to adjudicate guesses.
+Local-first, mobile-friendly PWA. No build tools or server-side application needed. This is an unofficial personal-use prototype.
 
-## What's new
+## Try the preview
 
-- Three bottom navigation items: Home, Play, Edit. The Edit hub includes card creation, review, search, filtering and Settings.
-- Simplified game setup, collapsible game/card options, restyled native select fields and a dedicated End game action.
-- 200 starter cards: 40 original pilot cards plus 160 new draft cards. The 32 provisionally approved pilot cards and 160 pending cards are playable by default; eight pilot cards marked for revision are excluded. For approved-only play, expand Game options and uncheck Include new, unreviewed cards.
-- Paginated card browsing (24 at a time), editable cards, review statuses, favourites, duplicate song warnings, played history, and JSON backups.
-- Existing v1 local data on the same web origin is migrated once, adding the new expansion cards without overwriting existing cards or custom edits.
+Open `music-linkee-v22-preview.html` in a browser. It is a self-contained local preview, not an installed PWA. It uses browser local storage if available and does not share the hosted app's data. Cloud configuration is blank in the preview.
 
-The 160 new cards are generated drafts, not independently verified against Spotify or playtested. Difficulty is estimated. The new cards contain approximately 76% title-based clues and 24% artist-based clues. Exact normalized title/artist duplicates are absent from the supplied deck; alternate recordings and artist credit variations may still occur. Spotify links are search shortcuts unless you supply a verified track URL.
+## Update your existing GitHub Pages app
 
-## Quick preview
+1. On each device, export a backup from **Edit > Settings & backup > Export all my decks**. Save it outside the app. Finish the current game if possible.
+2. Extract `music-linkee-v22.zip`. Open the `music-linkee-v22` folder. Upload its contents (not the enclosing folder) to the same GitHub repository root. Replace the existing application files and keep the `icons` folder. If you already configured Supabase, preserve your existing `cloud-config.js` instead of replacing it with the blank template.
+3. Commit changes, then wait for GitHub Actions / Pages deployment to finish.
+4. Close and reopen the existing iPhone home-screen app. Refresh Safari if needed. The service worker cache is now `music-linkee-shell-v22`. A first load may still use the old cache until the worker updates. Do not clear website data: that can delete your cards.
+5. On the same origin and in the same storage context, v2.2 reads the previous `music-linkee-v21` or `music-linkee-v1` key and migrates to `music-linkee-v22`. The old keys are left intact. Custom decks, cards, edits, favourites, played flags, settings and game snapshots are retained where readable. Selected original cards keep their IDs and content; the new default uses balanced letters. Superseded default cards move to a Legacy archive; old Draft archive remains. Deleted or moved retained cards are not automatically resurrected, so an existing user's default count can be lower than 150. Fresh installations have 150 default cards and an optional 176-card legacy archive. Archives are not selected by default.
+6. If migration is unavailable (for example, a different device or browser profile), import your exported JSON under Edit > Import deck. Imports create independent local decks, not replacements. Exported decks are portable card backups, not backups of active sessions, credentials or cloud memberships.
 
-Open the separate `music-linkee-v2-preview.html` file in a browser. It contains the same application and deck in a single file, with no service worker. Browser support for storage on file URLs varies. Use the hosted PWA for regular play.
+## Play
 
-## Run locally
+Select one or more decks, including the global Favourites smart collection, and choose 2–6 teams or No scoring. Name teams if desired. Play the four Spotify tracks in order; teams can buzz in after any song. An incorrect guess eliminates that team for the current card only. Read the clue if nobody solves it after four songs.
 
-Extract the ZIP and open a terminal in the folder containing `index.html`. Run one of:
+Tap the winning team to select it (grey highlight). Tap again to deselect or choose another team. Press Next card to confirm the award. The scoreboard animates the letter and automatically advances after about 2.2 seconds. If a trade is available or a team wins, the scoreboard stays open until you act. Continue or close advances after a confirmed award; Undo reverses the last scoring action on the current card. No team selected means skip the award and advance. End game keeps played history. Pending confirmed awards survive reload and can be continued without a second award.
 
-```sh
-python3 -m http.server 8000
-```
+The two Es are separate yellow and green slots. Three spares may be traded for a missing letter. First to all six wins. Card selection weights underrepresented and overdue needed letters. Small decks may lack letters, so combine decks or trade spares. The game deduplicates identical four-song sets, not semantically similar questions.
 
-Windows (if Python is installed): `py -m http.server 8000`.
+## Favourites and editing
 
-Open `http://localhost:8000` in your browser. The service worker is enabled on localhost and HTTPS. No npm install or build step is required.
+Star a card during play or in a deck list. Edit > Favourites shows starred cards from every accessible deck; it references originals rather than copying them. Select Favourites alone or together with other decks in game setup. Cards included through both are played once. Back arrows return from Account & sync, Settings & backup, Import and card editing to the appropriate Edit screen.
 
-## Install on iPhone using GitHub Pages
+Create decks and cards, edit, reorder, copy/move, search, export, import, rename and delete. Repeated songs are allowed; the duplicate warning is non-blocking. Original Spotify shortcuts are preserved, and changing a title/artist generates a search shortcut. Review and quality fields are not shown. Undo last deletion is available in Settings during the current app session.
 
-1. Create a GitHub account and a new public repository (e.g. `music-linkee`). A public repository exposes the question bank and answers, so do not use it for private content.
-2. Extract the ZIP. Upload the **contents** of the `music-linkee-v2` folder, not the outer folder itself. The repository root should contain `index.html`, `app.js`, `core.js`, `deck.js`, `styles.css`, `manifest.webmanifest`, `sw.js` and the `icons/` directory. `starter-deck.json`, `README.md` and `tests/` are optional for hosting.
-3. In repository Settings > Pages, select Deploy from a branch, then main and /(root), and save. Wait for the published HTTPS URL. Open it in Safari on your iPhone.
-4. In Safari, tap Share (or the menu containing Share), then Add to Home Screen. If offered, enable Open as Web App. Tap Add.
-5. Open the new home-screen icon while online so the service worker can cache the app. Test it with airplane mode after loading. Spotify playback/search requires internet.
+## Question bank
 
-You can also host the same static files on any HTTPS static host. Do not upload your personal backup JSON to a public repository.
+150 default cards: the 24 selected v2.0 card IDs/content plus 126 additional or reworked cards (including the original rugby example restored from the legacy bank). New card numbers begin at 201 to avoid collisions with old numbers. There are 25 cards per letter on a fresh installation, four word-completion cards, and 600 song selections. Song repetition is intentional. The new/reworked questions are editorial drafts, not independently checked against Spotify or playtested. Some retain earlier category ideas and songs. The legacy archive is optional and includes unreviewed/rejected material.
 
-## Using the app
+## Cloud (optional)
 
-- **Home:** Start or resume a game, view counts, or open the Edit hub.
-- **Play:** Start a shuffled game immediately or open Game options for difficulty, category, favourites, played history and pending-card inclusion. During play, use Spotify shortcuts, Previous, Mark played & next, or End game. Ending a game keeps previously marked played cards; the current card is not automatically marked. Extra controls are under Card options.
-- **Edit:** New card creates a question; All cards and To review browse the deck. Use Search and Filters to narrow the list. Open a card to review, approve, reject, favourite, edit or delete it. Revision/rejected cards are excluded from play. Settings contains backups, display options, install guidance and history reset.
+See `CLOUD-SETUP.md`. Supabase code and SQL are included, but the cloud is not live until configured. Private/collaborative decks, invitation codes, independent copies and account favourites on default/connected decks are supported by the integration. Local-only decks and guest favourites stay on the device until connected; first sign-in can seed guest default favourites if the server has no value. Scores and played history remain device-local. Sync runs about every 15 seconds while online/open, on focus/reconnect or manually. Conflicting deck snapshots are preserved in recovery copies, not automatically merged. The cloud cache and tokens are stored locally, not encrypted. Use trusted devices.
 
-## Upgrade or transfer your own cards
+## Local development and testing
 
-If replacing v1 at the same HTTPS origin, export a backup first. The v2 app automatically merges the 160 expansion IDs into the existing saved deck once. Existing pilot edits and custom cards are retained. Refresh after the service worker update if the old interface is still shown.
+From the extracted folder run `python3 -m http.server 8000` (Windows: `py -m http.server 8000`), then open http://localhost:8000. PWA installation needs HTTPS or localhost. Spotify and cloud need internet; offline gameplay works after caching.
 
-If moving from the local preview to a hosted app or a different device, browser storage does not automatically transfer. Export a backup from the old app. In v2, open Edit > Settings, choose Replace entire deck, and import that backup. Then choose Restore missing starter cards to add the expansion. This preserves your edited cards with matching IDs. Export a fresh backup after restoring. If you have no custom changes, just use the built-in 200-card deck; no import is required.
-
-The optional `music-linkee-expansion-160.json` contains only the new cards. Import with Add new cards to expand an existing deck without replacing matching IDs. The full `starter-deck.json` contains all 200 cards. Import/export uses local JSON files; no account or server is needed.
-
-## Source files
-
-- `index.html`: application shell and navigation
-- `styles.css`: responsive UI and card styles
-- `app.js`: application state, screens and event handlers
-- `core.js`: deck validation, filtering, shuffle and duplicate detection
-- `deck.js`: bundled starter cards, loaded on first run
-- `starter-deck.json`: portable full starter deck
-- `manifest.webmanifest`, `sw.js`, `icons/`: PWA installation and offline caching
-- `tests/`: Node unit tests and simulated UI event tests
-
-Run tests with Node.js 18 or later: `node --test tests/*.cjs`.
-
-## Limitations
-
-The application stores data locally, not in a cloud database. Export backups regularly. The preview is not installable. The full PWA requires HTTPS (or localhost). Native iOS select pickers are rendered by iOS; their closed fields are styled, but their expanded native appearance is controlled by the OS. No integrated Spotify playback, login, or multiplayer buzzer is included. Automated tests do not substitute for a physical iPhone or Safari layout/offline test.
+Run `node --test tests/*.test.cjs` with Node.js 20+. The tests cover deck structure, migration, scoring, automatic advancement, reload, favourites, back navigation, trading, letter balancing, editing and mocked cloud operations. DOM smoke tests are not a physical browser/iPhone test. Live Supabase and offline installation acceptance tests are still required.

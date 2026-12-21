@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: home, deck selection, scoreboard, card advance, end and persistence
+ok 1 - home, deck selection, scoreboard, card advance, end and persistence
+  ---
+  duration_ms: 41.635106
+  type: 'test'
+  ...
+# Subtest: create, edit, delete and undo a custom card; no review fields
+ok 2 - create, edit, delete and undo a custom card; no review fields
+  ---
+  duration_ms: 17.305965
+  type: 'test'
+  ...
+# Subtest: local sharing does not pretend codes work without cloud
+ok 3 - local sharing does not pretend codes work without cloud
+  ---
+  duration_ms: 6.626475
+  type: 'test'
+  ...
+# Subtest: cloud conflict preserves local edits in independent recovery copy
+ok 4 - cloud conflict preserves local edits in independent recovery copy
+  ---
+  duration_ms: 33.069215
+  type: 'test'
+  ...
+# Subtest: favourite from play and browse across decks; back arrows
+ok 5 - favourite from play and browse across decks; back arrows
+  ---
+  duration_ms: 25.329559
+  type: 'test'
+  ...
+# Subtest: score animation timer advances automatically, repeated Next cannot double award
+ok 6 - score animation timer advances automatically, repeated Next cannot double award
+  ---
+  duration_ms: 22.595947
+  type: 'test'
+  ...
+# Subtest: pending award survives reload without duplicate scoring
+ok 7 - pending award survives reload without duplicate scoring
+  ---
+  duration_ms: 34.400387
+  type: 'test'
+  ...
+# Subtest: unconfigured or secret keys rejected; public key accepted
+ok 8 - unconfigured or secret keys rejected; public key accepted
+  ---
+  duration_ms: 10.922461
+  type: 'test'
+  ...
+# Subtest: sign in and RPC send public key plus user access token; sign out clears auth
+ok 9 - sign in and RPC send public key plus user access token; sign out clears auth
+  ---
+  duration_ms: 2.298952
+  type: 'test'
+  ...
+# Subtest: sign up without a session requires email confirmation
+ok 10 - sign up without a session requires email confirmation
+  ---
+  duration_ms: 0.714791
+  type: 'test'
+  ...
+# Subtest: 150 cards, 600 song selections, 24 retained originals, 126 curated
+ok 11 - 150 cards, 600 song selections, 24 retained originals, 126 curated
+  ---
+  duration_ms: 4.971679
+  type: 'test'
+  ...
+# Subtest: no repeated four-song sets; repeated songs permitted
+ok 12 - no repeated four-song sets; repeated songs permitted
+  ---
+  duration_ms: 1.514027
+  type: 'test'
+  ...
+# Subtest: game queue excludes played cards
+ok 13 - game queue excludes played cards
+  ---
+  duration_ms: 1.179681
+  type: 'test'
+  ...
+# Subtest: filter search and favourites
+ok 14 - filter search and favourites
+  ---
+  duration_ms: 2.261276
+  type: 'test'
+  ...
+# Subtest: shuffle preserves membership and does not mutate original
+ok 15 - shuffle preserves membership and does not mutate original
+  ---
+  duration_ms: 0.564187
+  type: 'test'
+  ...
+# Subtest: import validation and merge
+ok 16 - import validation and merge
+  ---
+  duration_ms: 3.089665
+  type: 'test'
+  ...
+# Subtest: custom card validation and Spotify links
+ok 17 - custom card validation and Spotify links
+  ---
+  duration_ms: 2.576624
+  type: 'test'
+  ...
+# Subtest: 150 default cards, balanced letters, 176 archived
+ok 18 - 150 default cards, balanced letters, 176 archived
+  ---
+  duration_ms: 8.061935
+  type: 'test'
+  ...
+# Subtest: v21 migration retains edits, flags, custom decks and current game
+ok 19 - v21 migration retains edits, flags, custom decks and current game
+  ---
+  duration_ms: 3.856253
+  type: 'test'
+  ...
+# Subtest: v2 migration keeps deleted cards deleted and custom edits
+ok 20 - v2 migration keeps deleted cards deleted and custom edits
+  ---
+  duration_ms: 2.64082
+  type: 'test'
+  ...
+# Subtest: favourites smart deck retains original origin and deduplicates combined play
+ok 21 - favourites smart deck retains original origin and deduplicates combined play
+  ---
+  duration_ms: 3.816134
+  type: 'test'
+  ...
+# Subtest: selection toggles without scoring; commit once on next
+ok 22 - selection toggles without scoring; commit once on next
+  ---
+  duration_ms: 3.764187
+  type: 'test'
+  ...
+# Subtest: new cards get least frequent slot; yellow and green E distinct
+ok 23 - new cards get least frequent slot; yellow and green E distinct
+  ---
+  duration_ms: 0.230011
+  type: 'test'
+  ...
+# Subtest: award once, duplicates, trade three, winner and undo
+ok 24 - award once, duplicates, trade three, winner and undo
+  ---
+  duration_ms: 9.174547
+  type: 'test'
+  ...
+# Subtest: weighted selection offers overdue missing letter to near winner
+ok 25 - weighted selection offers overdue missing letter to near winner
+  ---
+  duration_ms: 1.155746
+  type: 'test'
+  ...
+# Subtest: multiple decks deduplicate same four songs and never repeat in session
+ok 26 - multiple decks deduplicate same four songs and never repeat in session
+  ---
+  duration_ms: 7.675262
+  type: 'test'
+  ...
+# Subtest: exclude previously played; preserve assigned letters on backup reload
+ok 27 - exclude previously played; preserve assigned letters on backup reload
+  ---
+  duration_ms: 8.3209
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 523.399946

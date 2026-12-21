@@ -38,6 +38,6 @@ function filterCards(cards,f={}){const q=clean(f.search,1000).toLowerCase();retu
 function playQueue(cards,f={}){const pool=filterCards(cards,{...f,status:'all'}).filter(c=>c.status==='approved'||(f.includePending&&c.status==='pending')).map(c=>c.id);return f.shuffle===false?pool:shuffled(pool);}
 function songKey(s){return (s.title+'|'+s.artist).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9|]/g,'');}
 function duplicateSongs(cards,songs,excludeId){const seen=new Map();for(const c of cards){if(c.id===excludeId)continue;for(const s of c.songs){const k=songKey(s);if(!seen.has(k))seen.set(k,[]);seen.get(k).push(c.number?'#'+c.number:c.answer);}}const duplicates=[];const within=new Set();for(const s of songs){const k=songKey(s);if(seen.has(k))duplicates.push(s.title+' — '+s.artist+' already appears in '+seen.get(k).join(', '));if(within.has(k))duplicates.push(s.title+' appears twice on this card.');within.add(k);}return duplicates;}
-const api={DIFFICULTIES,STATUSES,RATINGS,clean,copy,uid,spotifyURL,songURL,validateCard,parseDeck,mergeDeck,shuffled,filterCards,playQueue,duplicateSongs};
+const api={DIFFICULTIES,STATUSES,RATINGS,clean,copy,uid,spotifyURL,songURL,validateCard,parseDeck,mergeDeck,shuffled,filterCards,playQueue,songKey,duplicateSongs};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LinkeeCore=api;
 })(typeof window!=='undefined'?window:globalThis);
