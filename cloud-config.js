@@ -1,2 +1,4 @@
-// Public client configuration only. NEVER put a service_role or secret key here.
-window.LINKEE_CLOUD = { url: '', key: '' };
+window.LINKEE_CLOUD = {
+  url: 'https://tofxuweejmjnuyngfzqd.supabase.co',
+  key: 'sb_publishable_9GGHRoSV3hMw93YPDJXZXQ_GKkIa16d'
+};
